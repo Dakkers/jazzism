@@ -16,7 +16,7 @@ export function standardizeChord(input: string): string {
 
   // Half-diminished
   if (/ø/.test(rest)) {
-    return root + rest.replace(/ø(\d)?/, (_, n) => n ? `m${n}b5` : "m7b5") + bass;
+    return root + rest.replace(/ø(\d)?/, (_, n) => (n ? `m${n}b5` : "m7b5")) + bass;
   }
 
   // Diminished
@@ -34,6 +34,12 @@ export function standardizeChord(input: string): string {
   // Minor
   rest = rest.replace(/^min/, "m");
   rest = rest.replace(/^-/, "m");
+
+  // Augmented
+  rest = rest.replace(/^(m?)aug$/, "$1+");
+
+  // Alt
+  rest = rest.replace(/^alt$/, "7alt");
 
   // Major
   rest = rest.replace(/^Maj/, "maj");
@@ -54,8 +60,8 @@ export function standardizeChord(input: string): string {
     while ((m = altRegex.exec(altsStr)) !== null) {
       alts.push(m[0]);
     }
-    const structural = alts.filter(a => /^[b#]5$/.test(a));
-    const color = alts.filter(a => !/^[b#]5$/.test(a));
+    const structural = alts.filter((a) => /^[b#]5$/.test(a));
+    const color = alts.filter((a) => !/^[b#]5$/.test(a));
     if (color.length > 0) {
       rest = `${qualPrefix}${num}${structural.join("")}${sus}(${color.join(",")})`;
     }
