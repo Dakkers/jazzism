@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { standardizeChord } from "./standardizeChord.mjs";
+import { standardizeChord } from "./standardizeChord.ts";
 
 describe("standardizeChord", () => {
   describe.each(["D", "D#", "Eb"])("root %s", (root) => {

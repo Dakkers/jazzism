@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { parseChords } from "./parseChords.mjs";
+import { parseChords } from "./parseChords.ts";
 
 describe("parseChords", () => {
   test("it parses 1 chord per bar", () => {

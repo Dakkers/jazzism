@@ -1,4 +1,4 @@
-import { standardizeChord } from "./standardizeChord.mjs";
+import { standardizeChord } from "./standardizeChord.ts";
 
 function expandBracketedChord(chord: string): string[] {
   const parenStart = chord.indexOf("(");
@@ -29,7 +29,7 @@ function expandBracketedChord(chord: string): string[] {
   return [chord];
 }
 
-export function parseChords(input: string) {
+export function parseChords(input: string): string[][] {
   const result = [];
 
   for (const bar of input.split("|")) {

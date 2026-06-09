@@ -1,3 +1,20 @@
+/**
+ * Normalizes a chord symbol to a canonical format.
+ *
+ * Transformations applied:
+ * - Roots: preserves A–G with optional `#`/`b`
+ * - Quality aliases: `min`/`-` → `m`, `Maj`/`M` → `maj`, `aug` → `+`, `alt` → `7alt`
+ * - Half-diminished: `ø` → `m7b5` (or `mNb5` when a number is present)
+ * - Diminished: `º`/`0` → `°`
+ * - Minor-major: `mMaj7`, `minmaj7`, `-maj7`, etc. → `mMaj7`
+ * - Major 6: `Maj6`/`M6` → `6`
+ * - 6/9: `69` → `6/9`
+ * - Suspended: `7sus4` → `sus4`; bare `sus` → `sus4`
+ * - Altered extensions: color alterations (`b9`, `#9`, `#11`, `b13`) are
+ *   wrapped in brackets, e.g. `C7b9` → `C7(b9)`. Structural alterations
+ *   (`b5`, `#5`) remain outside the brackets.
+ * - Slash chords: whitespace around `/` is collapsed
+ */
 export function standardizeChord(input: string): string {
   let chord = input.replace(/\s*\/\s*/g, "/");
 

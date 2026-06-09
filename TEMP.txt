@@ -1,0 +1,25 @@
+"Ab9"
+"Bb11"
+"Db13"
+"Abmaj9"
+"Abmaj13"
+"Ebm7b5"
+"AmMaj7"
+"Gb7(#9)"
+"D7#5#9"
+"Dadd9"
+"Ebm9"
+"F6"
+"Fm6"
+"F6/9"
+"Fm6/9"
+"G°9"
+"G9#5"
+"G9b5"
+"Gmaj9#5"
+
+---
+
+Chord class
+- constructor: string
+- distance(other) -> gets the distance as a roman numeral value
