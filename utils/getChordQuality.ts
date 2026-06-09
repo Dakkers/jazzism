@@ -1,9 +1,10 @@
 import { standardizeChord } from "./standardizeChord.ts";
 import { getChordRoot } from "./getChordRoot.ts";
+import { ROOT_REGEX } from "./constants.ts";
 
 export function getChordQuality(chord: string): string {
   chord = standardizeChord(chord);
-  const rawRootMatch = chord.match(/^([A-G][#b]?)/);
+  const rawRootMatch = chord.match(ROOT_REGEX);
   if (!rawRootMatch) return chord;
   const root = getChordRoot(chord);
   let quality = chord.slice(rawRootMatch[1].length);

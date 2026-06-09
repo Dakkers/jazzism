@@ -1,3 +1,6 @@
+import { getChordRoot } from "./getChordRoot.ts";
+import { CHORD_PARTS_REGEX, BASS_NOTE_REGEX } from "./constants.ts";
+
 /**
  * Normalizes a chord symbol to a canonical format.
  *
@@ -18,14 +21,14 @@
 export function standardizeChord(input: string): string {
   let chord = input.replace(/\s*\/\s*/g, "/");
 
-  const match = chord.match(/^([A-G][#b]?)(.*)$/);
+  const match = chord.match(CHORD_PARTS_REGEX);
   if (!match) return chord;
 
-  const root = match[1];
+  const root = getChordRoot(chord);
   let rest = match[2];
 
   let bass = "";
-  const bassMatch = rest.match(/\/([A-G][#b]?)$/);
+  const bassMatch = rest.match(BASS_NOTE_REGEX);
   if (bassMatch) {
     bass = bassMatch[0];
     rest = rest.slice(0, -bass.length);

@@ -1,4 +1,5 @@
 import { standardizeChord } from "./standardizeChord.ts";
+import { ROOT_REGEX } from "./constants.ts";
 
 function expandBracketedChord(chord: string): string[] {
   const parenStart = chord.indexOf("(");
@@ -22,7 +23,7 @@ function expandBracketedChord(chord: string): string[] {
   const inside = chord.slice(parenStart + 1, parenEnd);
 
   // Bracket content starting with a note letter is an alternate/substitute chord
-  if (/^[A-G][#b]?/.test(inside)) {
+  if (ROOT_REGEX.test(inside)) {
     return [chord.slice(0, parenStart) + chord.slice(parenEnd + 1), inside];
   }
 

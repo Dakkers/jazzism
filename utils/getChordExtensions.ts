@@ -1,12 +1,13 @@
 import { standardizeChord } from "./standardizeChord.ts";
+import { getChordRoot } from "./getChordRoot.ts";
 
 const ALT_TENSIONS = ["b9", "9", "#9", "#11", "b13", "13"];
 
 export function getChordExtensions(chord: string): string[] {
   const standardized = standardizeChord(chord);
-  const rootMatch = standardized.match(/^([A-G][#b]?)/);
-  if (!rootMatch) return [];
-  const quality = standardized.slice(rootMatch[1].length);
+  const root = getChordRoot(standardized);
+  if (!root) return [];
+  const quality = standardized.slice(root.length);
 
   if (quality.includes("alt")) return ALT_TENSIONS;
 

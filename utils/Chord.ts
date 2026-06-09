@@ -3,6 +3,7 @@ import { getChordExtensions } from "./getChordExtensions.ts";
 import { getChordQuality } from "./getChordQuality.ts";
 import { standardizeRoot } from "./standardizeRoot.ts";
 import { standardizeChord } from "./standardizeChord.ts";
+import { getChordRoot } from "./getChordRoot.ts";
 
 export class Chord {
   #chord: string;
@@ -10,7 +11,7 @@ export class Chord {
 
   constructor(public readonly chord: string) {
     this.#chord = standardizeChord(chord.trim());
-    this.#root = standardizeRoot(this.#chord);
+    this.#root = getChordRoot(this.#chord);
   }
 
   public get quality(): string {
