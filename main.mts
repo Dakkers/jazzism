@@ -1,6 +1,6 @@
 import { readFile } from "fs/promises";
 import { parseChords } from "./utils/parseChords.ts";
-import { chartSchema, Section } from "./utils/schemas.ts";
+import { chartSchema, type Section } from "./utils/schemas.ts";
 
 main();
 
@@ -34,17 +34,3 @@ function printSection(section: Section): void {
     });
   }
 }
-
-const EXT = "6|7|9|11|13";
-
-const CHORD_BASES = [
-  new RegExp(`0(${EXT})`), // Diminished chord
-  new RegExp(`°(${EXT})`), // Diminished chord
-  new RegExp(`ø(${EXT})`), // m7b5
-  new RegExp(`mM(${EXT})`),
-  new RegExp(`mmaj(${EXT})`),
-  new RegExp(`minmaj(${EXT})`),
-  new RegExp(`m(${EXT})b5`),
-  new RegExp(`maj(${EXT})`),
-  new RegExp(`m(${EXT})`),
-];

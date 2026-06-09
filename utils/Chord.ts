@@ -1,9 +1,7 @@
-import {
-  getChordAlteredExtensions,
-  getChordExtensions,
-  getChordQuality,
-  standardizeRoot,
-} from "./analyze.ts";
+import { getChordAlteredExtensions } from "./getChordAlteredExtensions.ts";
+import { getChordExtensions } from "./getChordExtensions.ts";
+import { getChordQuality } from "./getChordQuality.ts";
+import { standardizeRoot } from "./standardizeRoot.ts";
 import { standardizeChord } from "./standardizeChord.ts";
 
 export class Chord {
